@@ -1,7 +1,7 @@
 // --- Parameters ---
 arm_lengthH = 50;     // Length of arm horizontal in mm
 arm_lengthV = 28;     // Length of arm vertical in mm
-width = 20;          // Width of the bracket in mm
+width = 30;          // Width of the brackets in mm
 thickness = 7;       // Thickness of the material in mm
 
 // Screw Dimensions 
@@ -28,6 +28,22 @@ difference() {
         // Vertical Arm (Z-axis)
         // Note: We overlap the corner to create a solid object
         cube([thickness, width, arm_lengthV]);
+        
+        // Triangular support - Front side (Y=0)
+        // translate([0, 0 , 0])
+        //     linear_extrude(height = thickness)
+        //         polygon(points = [[0, 0], [arm_lengthV, 0], [0, arm_lengthV]]);
+        
+        // Triangular support - Back side (Y=width)
+        translate([0, width, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = thickness)
+                    polygon(points = [[0, 0], [arm_lengthV, 0], [0, arm_lengthV]]);
+
+        translate([0, thickness, 0])
+            rotate([90, 0, 0])
+                linear_extrude(height = thickness)
+                    polygon(points = [[0, 0], [arm_lengthV, 0], [0, arm_lengthV]]);
     }
 
     // 2. Remove material for the Holes
